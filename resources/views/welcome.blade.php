@@ -1,0 +1,4310 @@
+@extends('layout.app')
+
+@section('body')
+    <main class="main">
+        <div class="intro-slider-container">
+            <div class="intro-slider owl-carousel owl-simple owl-nav-inside" data-toggle="owl"
+                data-owl-options='{
+                "nav": false,
+                "rtl": true,
+                    "responsive": {
+                    "992": {
+                        "nav": true
+                    }
+                }
+            }'>
+                @foreach ($data['slider'] as $row)
+                    <div class="intro-slide" style="background-image: url({{ $row->image }});">
+                        <div class="container intro-content">
+                            <div class="row">
+                                <div class="col-auto offset-lg-3 intro-col">
+                                    <h3 class="intro-subtitle">{{ $row->title }}</h3><!-- End .h3 intro-subtitle -->
+                                    {!! cleanUserInput($row->text) !!}
+                                    <a href="{{ $row->link }}" class="btn btn-outline-primary-2">
+                                        <span>{{ $row->link_text }}</span>
+                                        <i class="icon-long-arrow-left"></i>
+                                    </a>
+                                </div><!-- End .col-auto offset-lg-3 -->
+                            </div><!-- End .row -->
+                        </div><!-- End .container intro-content -->
+                    </div><!-- End .intro-slide -->
+                @endforeach
+
+            </div><!-- End .owl-carousel owl-simple -->
+
+            <span class="slider-loader"></span><!-- End .slider-loader -->
+        </div><!-- End .intro-slider-container -->
+
+        <div class="mb-4"></div><!-- End .mb-2 -->
+
+        <div class="container">
+            <h2 class="title text-center mb-2">دسته بندی های محبوب</h2><!-- End .title -->
+
+            <div class="cat-blocks-container">
+                <div class="row">
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <a href="category.html" class="cat-block">
+                            <figure>
+                                <span>
+                                    <img src="assets/images/demos/demo-13/cats/1.jpg" alt="Category image">
+                                </span>
+                            </figure>
+
+                            <h3 class="cat-block-title">کامپیوتر و لپ تاپ</h3><!-- End .cat-block-title -->
+                        </a>
+                    </div><!-- End .col-sm-4 col-lg-2 -->
+
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <a href="category.html" class="cat-block">
+                            <figure>
+                                <span>
+                                    <img src="assets/images/demos/demo-13/cats/2.jpg" alt="Category image">
+                                </span>
+                            </figure>
+
+                            <h3 class="cat-block-title">روشنایی</h3><!-- End .cat-block-title -->
+                        </a>
+                    </div><!-- End .col-sm-4 col-lg-2 -->
+
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <a href="category.html" class="cat-block">
+                            <figure>
+                                <span>
+                                    <img src="assets/images/demos/demo-13/cats/3.jpg" alt="Category image">
+                                </span>
+                            </figure>
+
+                            <h3 class="cat-block-title">گوشی هوشمند</h3><!-- End .cat-block-title -->
+                        </a>
+                    </div><!-- End .col-sm-4 col-lg-2 -->
+
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <a href="category.html" class="cat-block">
+                            <figure>
+                                <span>
+                                    <img src="assets/images/demos/demo-13/cats/4.jpg" alt="Category image">
+                                </span>
+                            </figure>
+
+                            <h3 class="cat-block-title">تلویزیون</h3><!-- End .cat-block-title -->
+                        </a>
+                    </div><!-- End .col-sm-4 col-lg-2 -->
+
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <a href="category.html" class="cat-block">
+                            <figure>
+                                <span>
+                                    <img src="assets/images/demos/demo-13/cats/5.jpg" alt="Category image">
+                                </span>
+                            </figure>
+
+                            <h3 class="cat-block-title">پخت و پز</h3><!-- End .cat-block-title -->
+                        </a>
+                    </div><!-- End .col-sm-4 col-lg-2 -->
+
+                    <div class="col-6 col-sm-4 col-lg-2">
+                        <a href="category.html" class="cat-block">
+                            <figure>
+                                <span>
+                                    <img src="assets/images/demos/demo-13/cats/6.jpg" alt="Category image">
+                                </span>
+                            </figure>
+
+                            <h3 class="cat-block-title">مبلمان</h3><!-- End .cat-block-title -->
+                        </a>
+                    </div><!-- End .col-sm-4 col-lg-2 -->
+                </div><!-- End .row -->
+            </div><!-- End .cat-blocks-container -->
+        </div><!-- End .container -->
+
+        <div class="mb-2"></div><!-- End .mb-2 -->
+
+        <div class="container">
+            <div class="row">
+                @foreach ($data['baner_up'] as $row)
+                    <div
+                        class=" @if ($loop->index == 1 && $row->model_size == 'small') col-sm-6 col-lg-3 order-lg-last @elseif($row->model_size == 'larg') col-lg-6 @else col-sm-6 col-lg-3 @endif">
+                        <div class="banner banner-overlay">
+                            <a onclick="URL_get('{{ $row->link }}')" class="cursor-pointer">
+                                <img src="{{ $row->image }}" alt="{{ $row->title }}">
+                            </a>
+
+                            <div class="banner-content">
+                                <h4 class="banner-subtitle text-white cursor-pointer"><a onclick="URL_get('{{ $row->link }}')">{{ $row->title }}</a></h4>
+                                <!-- End .banner-subtitle -->
+                                <h3 class="banner-title text-white cursor-pointer"><a onclick="URL_get('{{ $row->link }}')">{!! cleanUserInput($row->text) !!}</a></h3><!-- End .banner-title -->
+                                <a href="{{ $row->link }}" class="banner-link">{{ $row->link_text }} <i class="icon-long-arrow-left"></i></a>
+                            </div><!-- End .banner-content -->
+                        </div><!-- End .banner -->
+                    </div><!-- End .col-lg-3 -->
+                @endforeach
+
+
+            </div><!-- End .row -->
+        </div><!-- End .container -->
+
+        <div class="mb-3"></div><!-- End .mb-3 -->
+
+        <div class="bg-light pt-3 pb-5">
+            <div class="container">
+                <div class="heading heading-flex heading-border mb-3">
+                    <div class="heading-left">
+                        <h2 class="title">محصولات پیشنهاد جذاب</h2><!-- End .title -->
+                    </div><!-- End .heading-left -->
+
+                    <div class="heading-right">
+                        <ul class="nav nav-pills nav-border-anim justify-content-center" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="hot-all-link" data-toggle="tab" href="#hot-all-tab"
+                                    role="tab" aria-controls="hot-all-tab" aria-selected="true">همه</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="hot-elec-link" data-toggle="tab" href="#hot-elec-tab" role="tab"
+                                    aria-controls="hot-elec-tab" aria-selected="false">الکترونیک</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="hot-furn-link" data-toggle="tab" href="#hot-furn-tab"
+                                    role="tab" aria-controls="hot-furn-tab" aria-selected="false">مبل</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="hot-clot-link" data-toggle="tab" href="#hot-clot-tab"
+                                    role="tab" aria-controls="hot-clot-tab" aria-selected="false">لباس</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="hot-acc-link" data-toggle="tab" href="#hot-acc-tab"
+                                    role="tab" aria-controls="hot-acc-tab" aria-selected="false">لوازم جانبی</a>
+                            </li>
+                        </ul>
+                    </div><!-- End .heading-right -->
+                </div><!-- End .heading -->
+
+                <div class="tab-content tab-content-carousel">
+                    <div class="tab-pane p-0 fade show active" id="hot-all-tab" role="tabpanel"
+                        aria-labelledby="hot-all-link">
+                        <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                            data-owl-options='{
+                            "nav": false,
+                            "dots": true,
+                            "margin": 20,
+                            "loop": false,
+                            "rtl": true,
+                    "responsive": {
+                                "0": {
+                                    "items":2
+                                },
+                                "480": {
+                                    "items":2
+                                },
+                                "768": {
+                                    "items":3
+                                },
+                                "992": {
+                                    "items":4
+                                },
+                                "1280": {
+                                    "items":5,
+                                    "nav": true
+                                }
+                            }
+                        }'>
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-1.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">چهارپایه چوبی </a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">251,000 تومان</span>
+                                        <span class="old-price">290,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 2 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-2.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+9h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">هندزفری وایرلس</a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">179,000 تومان</span>
+                                        <span class="old-price">199,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #69b4ff;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #ff887f;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                        <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-3.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">مبل دونفره</a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">3,050,000 تومان</span>
+                                        <span class="old-price">3,250,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 60%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 6 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-4.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لباس</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">ژاکت دوچرخه سواری</a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">240,000 تومان</span>
+                                        <span class="old-price">310,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-5.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+7h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">تلویزیون سونی - فول اچ دی</a>
+                                    </h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">840,000 تومان</span>
+                                        <span class="old-price">960,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 10 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-new">جدید</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-6.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لوازم جانبی</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">سیستم صوتی هوشمند </a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        399,000 تومان
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 12 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+                        </div><!-- End .owl-carousel -->
+                    </div><!-- .End .tab-pane -->
+                    <div class="tab-pane p-0 fade" id="hot-elec-tab" role="tabpanel" aria-labelledby="hot-elec-link">
+                        <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                            data-owl-options='{
+                            "nav": false,
+                            "dots": true,
+                            "margin": 20,
+                            "loop": false,
+                            "rtl": true,
+                    "responsive": {
+                                "0": {
+                                    "items":2
+                                },
+                                "480": {
+                                    "items":2
+                                },
+                                "768": {
+                                    "items":3
+                                },
+                                "992": {
+                                    "items":4
+                                },
+                                "1280": {
+                                    "items":5,
+                                    "nav": true
+                                }
+                            }
+                        }'>
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-4.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لباس</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">ژاکت دوچرخه سواری</a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">240,000 تومان</span>
+                                        <span class="old-price">310,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-1.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">چهارپایه چوبی </a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">251,000 تومان</span>
+                                        <span class="old-price">290,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 2 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-2.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+9h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">هندزفری وایرلس</a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">179,000 تومان</span>
+                                        <span class="old-price">199,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #69b4ff;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #ff887f;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                        <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-3.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">Can مبل 2 Sofa <br>frame
+                                            charcoal</a></h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">3,050,000 تومان</span>
+                                        <span class="old-price">3,200,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 60%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 6 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-5.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+7h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">تلویزیون سونی - فول اچ دی</a>
+                                    </h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">840,000 تومان</span>
+                                        <span class="old-price">960,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 10 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+                        </div><!-- End .owl-carousel -->
+                    </div><!-- .End .tab-pane -->
+                    <div class="tab-pane p-0 fade" id="hot-furn-tab" role="tabpanel" aria-labelledby="hot-furn-link">
+                        <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                            data-owl-options='{
+                            "nav": false,
+                            "dots": true,
+                            "margin": 20,
+                            "loop": false,
+                            "rtl": true,
+                    "responsive": {
+                                "0": {
+                                    "items":2
+                                },
+                                "480": {
+                                    "items":2
+                                },
+                                "768": {
+                                    "items":3
+                                },
+                                "992": {
+                                    "items":4
+                                },
+                                "1280": {
+                                    "items":5,
+                                    "nav": true
+                                }
+                            }
+                        }'>
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-3.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">Can مبل 2 Sofa <br>frame
+                                            charcoal</a></h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">3,050,000 تومان</span>
+                                        <span class="old-price">3,200,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 60%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 6 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-5.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+7h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">تلویزیون سونی - فول اچ دی</a>
+                                    </h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">840,000 تومان</span>
+                                        <span class="old-price">960,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 10 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-new">جدید</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-6.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لوازم جانبی</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">سیستم صوتی هوشمند </a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        399,000 تومان
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 12 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-4.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لباس</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">ژاکت دوچرخه سواری</a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">240,000 تومان</span>
+                                        <span class="old-price">310,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-1.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">چهارپایه چوبی </a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">251,000 تومان</span>
+                                        <span class="old-price">290,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 2 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-2.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+9h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">هندزفری وایرلس</a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">179,000 تومان</span>
+                                        <span class="old-price">199,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #69b4ff;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #ff887f;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                        <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+                        </div><!-- End .owl-carousel -->
+                    </div><!-- .End .tab-pane -->
+                    <div class="tab-pane p-0 fade" id="hot-clot-tab" role="tabpanel" aria-labelledby="hot-clot-link">
+                        <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                            data-owl-options='{
+                            "nav": false,
+                            "dots": true,
+                            "margin": 20,
+                            "loop": false,
+                            "rtl": true,
+                    "responsive": {
+                                "0": {
+                                    "items":2
+                                },
+                                "480": {
+                                    "items":2
+                                },
+                                "768": {
+                                    "items":3
+                                },
+                                "992": {
+                                    "items":4
+                                },
+                                "1280": {
+                                    "items":5,
+                                    "nav": true
+                                }
+                            }
+                        }'>
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-1.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">چهارپایه چوبی </a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">251,000 تومان</span>
+                                        <span class="old-price">290,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 2 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-3.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">Can مبل 2 Sofa <br>frame
+                                            charcoal</a></h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">3,050,000 تومان</span>
+                                        <span class="old-price">3,200,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 60%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 6 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-4.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لباس</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">ژاکت دوچرخه سواری</a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">240,000 تومان</span>
+                                        <span class="old-price">310,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-2.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+9h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">هندزفری وایرلس</a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">179,000 تومان</span>
+                                        <span class="old-price">199,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #69b4ff;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #ff887f;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                        <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+                        </div><!-- End .owl-carousel -->
+                    </div><!-- .End .tab-pane -->
+                    <div class="tab-pane p-0 fade" id="hot-acc-tab" role="tabpanel" aria-labelledby="hot-acc-link">
+                        <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                            data-owl-options='{
+                            "nav": false,
+                            "dots": true,
+                            "margin": 20,
+                            "loop": false,
+                            "rtl": true,
+                    "responsive": {
+                                "0": {
+                                    "items":2
+                                },
+                                "480": {
+                                    "items":2
+                                },
+                                "768": {
+                                    "items":3
+                                },
+                                "992": {
+                                    "items":4
+                                },
+                                "1280": {
+                                    "items":5,
+                                    "nav": true
+                                }
+                            }
+                        }'>
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-new">جدید</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-6.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لوازم جانبی</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">سیستم صوتی هوشمند </a></h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        399,000 تومان
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 12 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-1.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">چهارپایه چوبی </a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">251,000 تومان</span>
+                                        <span class="old-price">290,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 100%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 2 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-top">برتر</span>
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-5.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-countdown" data-until="+7h" data-format="HMS"
+                                        data-relative="true" data-labels-short="true"></div>
+                                    <!-- End .product-countdown -->
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">الکترونیک</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">تلویزیون سونی - فول اچ دی</a>
+                                    </h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">840,000 تومان</span>
+                                        <span class="old-price">960,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 10 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-3.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">مبل</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">Can مبل 2 Sofa <br>frame
+                                            charcoal</a></h3><!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">3,050,000 تومان</span>
+                                        <span class="old-price">3,200,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 60%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 6 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+
+                            <div class="product">
+                                <figure class="product-media">
+                                    <span class="product-label label-sale">فروش ویژه</span>
+                                    <a href="product.html">
+                                        <img src="assets/images/demos/demo-13/products/product-4.jpg" alt="تصویر محصول"
+                                            class="product-image">
+                                    </a>
+
+                                    <div class="product-action-vertical">
+                                        <a href="#"
+                                            class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن به
+                                                لیست علاقه مندی</span></a>
+                                        <a href="#" class="btn-product-icon btn-compare"
+                                            title="مقایسه"><span>مقایسه</span></a>
+                                        <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                            title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                    </div><!-- End .product-action-vertical -->
+
+                                    <div class="product-action">
+                                        <a href="#" class="btn-product btn-cart"
+                                            title="افزودن به سبد خرید"><span>افزودن به
+                                                سبد خرید</span></a>
+                                    </div><!-- End .product-action -->
+                                </figure><!-- End .product-media -->
+
+                                <div class="product-body">
+                                    <div class="product-cat">
+                                        <a href="#">لباس</a>
+                                    </div><!-- End .product-cat -->
+                                    <h3 class="product-title"><a href="product.html">ژاکت دوچرخه سواری</a>
+                                    </h3>
+                                    <!-- End .product-title -->
+                                    <div class="product-price">
+                                        <span class="new-price">240,000 تومان</span>
+                                        <span class="old-price">310,000</span>
+                                    </div><!-- End .product-price -->
+                                    <div class="ratings-container">
+                                        <div class="ratings">
+                                            <div class="ratings-val" style="width: 80%;"></div>
+                                            <!-- End .ratings-val -->
+                                        </div><!-- End .ratings -->
+                                        <span class="ratings-text">( 4 دیدگاه )</span>
+                                    </div><!-- End .rating-container -->
+
+                                    <div class="product-nav product-nav-dots">
+                                        <a href="#" class="active" style="background: #b58555;"><span
+                                                class="sr-only">نام رنگ</span></a>
+                                        <a href="#" style="background: #93a6b0;"><span class="sr-only">نام
+                                                رنگ</span></a>
+                                    </div><!-- End .product-nav -->
+                                </div><!-- End .product-body -->
+                            </div><!-- End .product -->
+                        </div><!-- End .owl-carousel -->
+                    </div><!-- .End .tab-pane -->
+                </div><!-- End .tab-content -->
+            </div><!-- End .container -->
+        </div><!-- End .bg-light pt-5 pb-5 -->
+
+        <div class="mb-3"></div><!-- End .mb-3 -->
+
+        <div class="container electronics">
+            <div class="heading heading-flex heading-border mb-3">
+                <div class="heading-left">
+                    <h2 class="title">الکرترونیک</h2><!-- End .title -->
+                </div><!-- End .heading-left -->
+
+                <div class="heading-right">
+                    <ul class="nav nav-pills nav-border-anim justify-content-center" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="elec-new-link" data-toggle="tab" href="#elec-new-tab"
+                                role="tab" aria-controls="elec-new-tab" aria-selected="true">جدید</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="elec-featured-link" data-toggle="tab" href="#elec-featured-tab"
+                                role="tab" aria-controls="elec-featured-tab" aria-selected="false">ویژه</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="elec-best-link" data-toggle="tab" href="#elec-best-tab"
+                                role="tab" aria-controls="elec-best-tab" aria-selected="false">بیشترین فروش</a>
+                        </li>
+                    </ul>
+                </div><!-- End .heading-right -->
+            </div><!-- End .heading -->
+
+            <div class="tab-content tab-content-carousel">
+                <div class="tab-pane p-0 fade show active" id="elec-new-tab" role="tabpanel"
+                    aria-labelledby="elec-new-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-6.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم جانبی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">سیستم صوتی هوشمند </a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    399,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 12 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-top">برتر</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-7.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لپ تاپ</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">لپ تاپ مک بوک پرو - 13 اینچ</a>
+                                </h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    1,199,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-8.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم صوتی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">اسپیکر بلوتوث</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    79,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-9.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">تب لت</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">آیپد پرو اپل - سایز 11 اینچ - حافظه
+                                        256 گیگ</a></h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    899,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #edd2c8;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #eaeaec;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-10.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">موبایل</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">گوشی گوشی گوگل مدل پیکسل 3 - 128
+                                        گیگابایت</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">350,000 تومان</span>
+                                    <span class="old-price">410,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #333333;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #eaeaec;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+                <div class="tab-pane p-0 fade" id="elec-featured-tab" role="tabpanel"
+                    aria-labelledby="elec-featured-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-9.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">تب لت</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">آیپد پرو اپل - سایز 11 اینچ - حافظه
+                                        256 گیگ</a></h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    899,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #edd2c8;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #eaeaec;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-10.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">موبایل</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">گوشی گوشی گوگل مدل پیکسل 3 - 128
+                                        گیگابایت</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    899,000 تومان
+                                    <span class="new-price">350,000 تومان</span>
+                                    <span class="old-price">410,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #333333;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #eaeaec;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-8.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم صوتی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">اسپیکر بلوتوث</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    79,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-top">برتر</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-7.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لپ تاپ</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">لپ تاپ مک بوک پرو - 13 اینچ</a>
+                                </h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    1,199,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+                <div class="tab-pane p-0 fade" id="elec-best-tab" role="tabpanel" aria-labelledby="elec-best-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-top">برتر</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-7.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لپ تاپ</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">لپ تاپ مک بوک پرو - 13 اینچ</a>
+                                </h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    1,199,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-8.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم صوتی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">اسپیکر بلوتوث</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    79,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-6.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم جانبی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">سیستم صوتی هوشمند </a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    399,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 12 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-10.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">موبایل</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">گوشی گوشی گوگل مدل پیکسل 3 - 128
+                                        گیگابایت</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    899,000 تومان
+                                    <span class="new-price">350,000 تومان</span>
+                                    <span class="old-price">410,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #333333;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #eaeaec;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-9.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">تب لت</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">آیپد پرو اپل - سایز 11 اینچ - حافظه
+                                        256 گیگ</a></h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    899,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #edd2c8;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #eaeaec;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+            </div><!-- End .tab-content -->
+        </div><!-- End .container -->
+
+        <div class="mb-3"></div><!-- End .mb-3 -->
+
+        <div class="container">
+            <div class="row">
+
+
+              @foreach ($data['baner_down'] as $row)
+              <div class="col-lg-6">
+                <div class="banner banner-overlay  banner-overlay-light">
+                    <a onclick="URL_get('{{ $row->link }}')" class="cursor-pointer">
+                        <img src="{{ $row->image }}" alt="{{ $row->title }}">
+                    </a>
+
+                    <div class="banner-content">
+                        <h4 class="banner-subtitle text-{{ $row->color }}  d-none d-sm-block cursor-pointer"><a {{ $row->image }}>{{ $row->title }}</a>
+                        </h4><!-- End .banner-subtitle -->
+                        <h3 class="banner-title text-{{ $row->color }} cursor-pointer"><a {{ $row->image }}>{!! cleanUserInput($row->text) !!}</a></h3><!-- End .banner-title -->
+                        <a href="{{ $row->link }}" class="banner-link banner-link-dark">{{ $row->link_text }} <i class="icon-long-arrow-left"></i></a>
+                    </div><!-- End .banner-content -->
+                </div><!-- End .banner -->
+            </div><!-- End .col-lg-6 -->
+              @endforeach
+            </div><!-- End .row -->
+        </div><!-- End .container -->
+
+        <div class="mb-1"></div><!-- End .mb-1 -->
+
+        <div class="container furniture">
+            <div class="heading heading-flex heading-border mb-3">
+                <div class="heading-left">
+                    <h2 class="title">مبلمان</h2><!-- End .title -->
+                </div><!-- End .heading-left -->
+
+                <div class="heading-right">
+                    <ul class="nav nav-pills nav-border-anim justify-content-center" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="furn-new-link" data-toggle="tab" href="#furn-new-tab"
+                                role="tab" aria-controls="furn-new-tab" aria-selected="true">جدید</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="furn-featured-link" data-toggle="tab" href="#furn-featured-tab"
+                                role="tab" aria-controls="furn-featured-tab" aria-selected="false">فروش ویژه</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="furn-best-link" data-toggle="tab" href="#furn-best-tab"
+                                role="tab" aria-controls="furn-best-tab" aria-selected="false">بیشترین فروش</a>
+                        </li>
+                    </ul>
+                </div><!-- End .heading-right -->
+            </div><!-- End .heading -->
+
+            <div class="tab-content tab-content-carousel">
+                <div class="tab-pane p-0 fade show active" id="furn-new-tab" role="tabpanel"
+                    aria-labelledby="furn-new-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-11.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">میز</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">چرخ متحرک</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    229,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 12 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #333333;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #e2e2e2;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-12.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">مبل</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">مبل تخت خواب شو</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    1.199,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-13.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">روشنایی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">روشنایی سقفی بزرگ</a>
+                                </h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">892,000 تومان</span>
+                                    <span class="old-price">939,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #dddad5;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #825a45;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-14.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">صندلی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">صندلی پشتی بلند</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    210,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 40%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #999999;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #cc9999;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-15.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">صندلی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">صندلی راحتی جدید </a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">737,000 تومان</span>
+                                    <span class="old-price">820,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #877666;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+                <div class="tab-pane p-0 fade" id="furn-featured-tab" role="tabpanel"
+                    aria-labelledby="furn-featured-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-13.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">روشنایی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">روشنایی سقفی بزرگ</a>
+                                </h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">892,000 تومان</span>
+                                    <span class="old-price">939,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #dddad5;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #825a45;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-14.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">صندلی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">صندلی پشتی بلند</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    210,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 40%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #999999;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #cc9999;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-11.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">میز</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">چرخ متحرک</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    229,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 12 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #333333;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #e2e2e2;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-15.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">صندلی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">صندلی راحتی جدید </a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">737,000 تومان</span>
+                                    <span class="old-price">820,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #877666;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-12.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">مبل</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">مبل تخت خواب شو</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    1.199,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+                <div class="tab-pane p-0 fade" id="furn-best-tab" role="tabpanel" aria-labelledby="furn-best-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-12.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">مبل</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">مبل تخت خواب شو</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    1.199,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-13.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">روشنایی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">روشنایی سقفی بزرگ</a>
+                                </h3><!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">892,000 تومان</span>
+                                    <span class="old-price">939,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #dddad5;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #825a45;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-14.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">صندلی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">صندلی پشتی بلند</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    210,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 40%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #999999;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #cc9999;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-sale">فروش ویژه</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-15.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">صندلی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">صندلی راحتی جدید </a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    <span class="new-price">737,000 تومان</span>
+                                    <span class="old-price">820,000</span>
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #877666;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+            </div><!-- End .tab-content -->
+        </div><!-- End .container -->
+
+        <div class="mb-3"></div><!-- End .mb-3 -->
+
+        <div class="container clothing ">
+            <div class="heading heading-flex heading-border mb-3">
+                <div class="heading-left">
+                    <h2 class="title">لباس و پوشاک</h2><!-- End .title -->
+                </div><!-- End .heading-left -->
+
+                <div class="heading-right">
+                    <ul class="nav nav-pills nav-border-anim justify-content-center" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="clot-new-link" data-toggle="tab" href="#clot-new-tab"
+                                role="tab" aria-controls="clot-new-tab" aria-selected="true">جدید</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="clot-featured-link" data-toggle="tab" href="#clot-featured-tab"
+                                role="tab" aria-controls="clot-featured-tab" aria-selected="false">فروش ویژه</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="clot-best-link" data-toggle="tab" href="#clot-best-tab"
+                                role="tab" aria-controls="clot-best-tab" aria-selected="false">بیشترین فروش</a>
+                        </li>
+                    </ul>
+                </div><!-- End .heading-right -->
+            </div><!-- End .heading -->
+
+            <div class="tab-content tab-content-carousel">
+                <div class="tab-pane p-0 fade show active" id="clot-new-tab" role="tabpanel"
+                    aria-labelledby="clot-new-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-16.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">کفش</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">کفش مخصوص دویدن رنگ بژ</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    64,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 12 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-17.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم جانبی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">شال گردن بلند مشکی</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    36,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-18.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">تی شرت</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">پیراهن راه راه قرمز</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    56,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #dddad5;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #825a45;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-19.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">کیف</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">کیف دوشی سفید</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    64,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #f1f1f1;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-20.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">پیراهن</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">پیراهن یقه گرد</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    44,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 3 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #b8b8b8;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #ebebeb;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+                <div class="tab-pane p-0 fade" id="clot-featured-tab" role="tabpanel"
+                    aria-labelledby="clot-featured-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-18.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">تی شرت</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">پیراهن راه راه قرمز</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    56,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #dddad5;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #825a45;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-19.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">کیف</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">کیف دوشی سفید</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    64,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #f1f1f1;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-16.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">کفش</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">کفش مخصوص دویدن رنگ بژ</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    64,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 12 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-20.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">پیراهن</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">پیراهن یقه گرد</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    44,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 3 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #b8b8b8;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #ebebeb;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-17.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم جانبی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">شال گردن بلند مشکی</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    36,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+                <div class="tab-pane p-0 fade" id="clot-best-tab" role="tabpanel" aria-labelledby="clot-best-link">
+                    <div class="owl-carousel owl-simple carousel-equal-height carousel-with-shadow" data-toggle="owl"
+                        data-owl-options='{
+                        "nav": false,
+                        "dots": true,
+                        "margin": 20,
+                        "loop": false,
+                        "rtl": true,
+                    "responsive": {
+                            "0": {
+                                "items":2
+                            },
+                            "480": {
+                                "items":2
+                            },
+                            "768": {
+                                "items":3
+                            },
+                            "992": {
+                                "items":4
+                            },
+                            "1280": {
+                                "items":5,
+                                "nav": true
+                            }
+                        }
+                    }'>
+                        <div class="product">
+                            <figure class="product-media">
+                                <span class="product-label label-new">جدید</span>
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-17.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">لوازم جانبی</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">شال گردن بلند مشکی</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    36,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 10 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-20.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">پیراهن</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">پیراهن یقه گرد</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    44,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 100%;"></div>
+                                        <!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 3 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #b8b8b8;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #ebebeb;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-19.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">کیف</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">کیف دوشی سفید</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    64,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 80%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 4 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #f1f1f1;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #333333;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+
+                        <div class="product">
+                            <figure class="product-media">
+                                <a href="product.html">
+                                    <img src="assets/images/demos/demo-13/products/product-18.jpg" alt="تصویر محصول"
+                                        class="product-image">
+                                </a>
+
+                                <div class="product-action-vertical">
+                                    <a href="#" class="btn-product-icon btn-wishlist btn-expandable"><span>افزودن
+                                            به
+                                            لیست علاقه مندی</span></a>
+                                    <a href="#" class="btn-product-icon btn-compare"
+                                        title="مقایسه"><span>مقایسه</span></a>
+                                    <a href="popup/quickView.html" class="btn-product-icon btn-quickview"
+                                        title="مشاهده سریع"><span>مشاهده سریع</span></a>
+                                </div><!-- End .product-action-vertical -->
+
+                                <div class="product-action">
+                                    <a href="#" class="btn-product btn-cart"
+                                        title="افزودن به سبد خرید"><span>افزودن
+                                            به سبد
+                                            خرید</span></a>
+                                </div><!-- End .product-action -->
+                            </figure><!-- End .product-media -->
+
+                            <div class="product-body">
+                                <div class="product-cat">
+                                    <a href="#">تی شرت</a>
+                                </div><!-- End .product-cat -->
+                                <h3 class="product-title"><a href="product.html">پیراهن راه راه قرمز</a></h3>
+                                <!-- End .product-title -->
+                                <div class="product-price">
+                                    56,000 تومان
+                                </div><!-- End .product-price -->
+                                <div class="ratings-container">
+                                    <div class="ratings">
+                                        <div class="ratings-val" style="width: 60%;"></div><!-- End .ratings-val -->
+                                    </div><!-- End .ratings -->
+                                    <span class="ratings-text">( 6 دیدگاه )</span>
+                                </div><!-- End .rating-container -->
+
+                                <div class="product-nav product-nav-dots">
+                                    <a href="#" class="active" style="background: #dddad5;"><span
+                                            class="sr-only">نام رنگ</span></a>
+                                    <a href="#" style="background: #825a45;"><span class="sr-only">نام
+                                            رنگ</span></a>
+                                </div><!-- End .product-nav -->
+                            </div><!-- End .product-body -->
+                        </div><!-- End .product -->
+                    </div><!-- End .owl-carousel -->
+                </div><!-- .End .tab-pane -->
+            </div><!-- End .tab-content -->
+        </div><!-- End .container -->
+
+        <div class="mb-3"></div><!-- End .mb-3 -->
+
+        <div class="container">
+            <h2 class="title title-border mb-5">برندهای معروف</h2><!-- End .title -->
+            <div class="owl-carousel mb-5 owl-simple" data-toggle="owl"
+                data-owl-options='{
+                "nav": false,
+                "dots": true,
+                "margin": 30,
+                "loop": false,
+                "rtl": true,
+                    "responsive": {
+                    "0": {
+                        "items":2
+                    },
+                    "420": {
+                        "items":3
+                    },
+                    "600": {
+                        "items":4
+                    },
+                    "900": {
+                        "items":5
+                    },
+                    "1024": {
+                        "items":6
+                    },
+                    "1280": {
+                        "items":6,
+                        "nav": true,
+                        "dots": false
+                    }
+                }
+            }'>
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/1.png" alt="نام برند">
+                </a>
+
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/2.png" alt="نام برند">
+                </a>
+
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/3.png" alt="نام برند">
+                </a>
+
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/4.png" alt="نام برند">
+                </a>
+
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/5.png" alt="نام برند">
+                </a>
+
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/6.png" alt="نام برند">
+                </a>
+
+                <a href="#" class="brand">
+                    <img src="assets/images/brands/7.png" alt="نام برند">
+                </a>
+            </div><!-- End .owl-carousel -->
+        </div><!-- End .container -->
+
+        <div class="cta cta-horizontal cta-horizontal-box bg-primary">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-2xl-5col">
+                        <h3 class="cta-title text-white text-right">عضویت در خبرنامه ما</h3><!-- End .cta-title -->
+                        <p class="cta-desc text-white">با عضویت در خبرنامه ما اولین نفری باشید که از
+                            <br>
+                            محصولات جدید و
+                            تخفیف ها با خبر می شوید
+                        </p>
+                        <!-- End .cta-desc -->
+                    </div><!-- End .col-lg-5 -->
+
+                    <div class="col-3xl-5col">
+                        <form action="#">
+                            <div class="input-group">
+                                <input type="email" class="form-control form-control-white ml-0"
+                                    placeholder="آدرس ایمیل خود را وارد کنید" aria-label="Email Adress" required>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-white-2" type="submit"><span>عضویت</span><i
+                                            class="icon-long-arrow-left"></i></button>
+                                </div><!-- .End .input-group-append -->
+                            </div><!-- .End .input-group -->
+                        </form>
+                    </div><!-- End .col-lg-7 -->
+                </div><!-- End .row -->
+            </div><!-- End .container -->
+        </div><!-- End .cta -->
+
+        <div class="blog-posts bg-light pt-4 pb-7">
+            <div class="container">
+                <h2 class="title">اخبار فروشگاه ما</h2><!-- End .title-lg text-center -->
+
+                <div class="owl-carousel owl-simple" data-toggle="owl"
+                    data-owl-options='{
+                    "nav": false,
+                    "dots": true,
+                    "items": 3,
+                    "margin": 20,
+                    "loop": false,
+                    "rtl": true,
+                    "responsive": {
+                        "0": {
+                            "items":1
+                        },
+                        "600": {
+                            "items":2
+                        },
+                        "992": {
+                            "items":3
+                        },
+                        "1280": {
+                            "items":4,
+                            "nav": true,
+                            "dots": false
+                        }
+                    }
+                }'>
+                    <article class="entry">
+                        <figure class="entry-media">
+                            <a href="single.html">
+                                <img src="assets/images/demos/demo-13/blog/post-1.jpg" alt="توضیحات عکس">
+                            </a>
+                        </figure><!-- End .entry-media -->
+
+                        <div class="entry-body text-right">
+                            <div class="entry-meta d-flex justify-content-start">
+                                <a href="#">22 اسفند 1401</a>, 0 دیدگاه
+                            </div><!-- End .entry-meta -->
+
+                            <h3 class="entry-title">
+                                <a href="single.html">لورم ایپسوم متن ساختگی</a>
+                            </h3><!-- End .entry-title -->
+
+                            <div class="entry-content">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم لورم ایپسوم متن ساختگی با تولید
+                                    سادگی نامفهوم ...</p>
+                                <a href="single.html" class="read-more">خواندن بیشتر</a>
+                            </div><!-- End .entry-content -->
+                        </div><!-- End .entry-body -->
+                    </article><!-- End .entry -->
+
+                    <article class="entry">
+                        <figure class="entry-media">
+                            <a href="single.html">
+                                <img src="assets/images/demos/demo-13/blog/post-2.jpg" alt="توضیحات عکس">
+                            </a>
+                        </figure><!-- End .entry-media -->
+
+                        <div class="entry-body text-right">
+                            <div class="entry-meta d-flex justify-content-start">
+                                <a href="#">12 اسفند 1401</a>, 0 دیدگاه
+                            </div><!-- End .entry-meta -->
+
+                            <h3 class="entry-title">
+                                <a href="single.html">لورم ایپسوم متن ساختگی</a>
+                            </h3><!-- End .entry-title -->
+
+                            <div class="entry-content">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم لورم ایپسوم متن ساختگی با تولید
+                                    سادگی نامفهوم </p>
+                                <a href="single.html" class="read-more">خواندن بیشتر</a>
+                            </div><!-- End .entry-content -->
+                        </div><!-- End .entry-body -->
+                    </article><!-- End .entry -->
+
+                    <article class="entry">
+                        <figure class="entry-media">
+                            <a href="single.html">
+                                <img src="assets/images/demos/demo-13/blog/post-3.jpg" alt="توضیحات عکس">
+                            </a>
+                        </figure><!-- End .entry-media -->
+
+                        <div class="entry-body text-right">
+                            <div class="entry-meta d-flex justify-content-start">
+                                <a href="#">10 اسفند 1401</a>, 2 دیدگاه
+                            </div><!-- End .entry-meta -->
+
+                            <h3 class="entry-title">
+                                <a href="single.html">لورم ایپسوم متن ساختگی</a>
+                            </h3><!-- End .entry-title -->
+
+                            <div class="entry-content">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم لورم ایپسوم متن ساختگی با تولید
+                                    سادگی نامفهوم ...</p>
+                                <a href="single.html" class="read-more">خواندن بیشتر</a>
+                            </div><!-- End .entry-content -->
+                        </div><!-- End .entry-body -->
+                    </article><!-- End .entry -->
+
+                    <article class="entry">
+                        <figure class="entry-media">
+                            <a href="single.html">
+                                <img src="assets/images/demos/demo-13/blog/post-4.jpg" alt="توضیحات عکس">
+                            </a>
+                        </figure><!-- End .entry-media -->
+
+                        <div class="entry-body text-right">
+                            <div class="entry-meta d-flex justify-content-start">
+                                <a href="#">10 اسفند 1401</a>, 2 دیدگاه
+                            </div><!-- End .entry-meta -->
+
+                            <h3 class="entry-title">
+                                <a href="single.html">لورم ایپسوم متن ساختگی</a>
+                            </h3><!-- End .entry-title -->
+
+                            <div class="entry-content">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم لورم ایپسوم متن ساختگی با تولید
+                                    سادگی نامفهوم </p>
+                                <a href="single.html" class="read-more">خواندن بیشتر</a>
+                            </div><!-- End .entry-content -->
+                        </div><!-- End .entry-body -->
+                    </article><!-- End .entry -->
+
+                    <article class="entry">
+                        <figure class="entry-media">
+                            <a href="single.html">
+                                <img src="assets/images/demos/demo-13/blog/post-1.jpg" alt="توضیحات عکس">
+                            </a>
+                        </figure><!-- End .entry-media -->
+
+                        <div class="entry-body text-right">
+                            <div class="entry-meta d-flex justify-content-start">
+                                <a href="#">22 اسفند 1401</a>, 0 دیدگاه
+                            </div><!-- End .entry-meta -->
+
+                            <h3 class="entry-title">
+                                <a href="single.html">لورم ایپسوم متن ساختگی</a>
+                            </h3><!-- End .entry-title -->
+
+                            <div class="entry-content">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم لورم ایپسوم متن ساختگی با تولید
+                                    سادگی نامفهوم ...</p>
+                                <a href="single.html" class="read-more">خواندن بیشتر</a>
+                            </div><!-- End .entry-content -->
+                        </div><!-- End .entry-body -->
+                    </article><!-- End .entry -->
+                </div><!-- End .owl-carousel -->
+            </div><!-- End .container -->
+        </div><!-- End .blog-posts -->
+    </main><!-- End .main -->
+@endsection
